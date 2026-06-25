@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOGER CONCEPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       🎨 THEME — Edit colors here to restyle the site
+       ============================================= */
+    :root {
+      --navy:    #0D1B2A;
+      --navy2:   #162032;
+      --indigo:  #6C63FF;
+      --gold:    #FFD166;
+      --white:   #F8F9FA;
+      --slate:   #8899AA;
+      --card-bg: #1A2840;
+      --border:  rgba(108,99,255,0.18);
+      --radius:  14px;
+      --transition: 0.3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 3px; }
+
+    /* =============================================
+       NAV
+       ============================================= */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 8%; height: 68px;
+      background: rgba(13,27,42,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--indigo);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: var(--indigo);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: var(--transition); }
+
+    /* =============================================
+       SECTIONS — shared
+       ============================================= */
+    section { padding: 100px 8% 80px; }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--indigo);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    h2.section-title span { color: var(--indigo); }
+
+    /* =============================================
+       HOME — HERO
+       ============================================= */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* background grid */
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* glow blob */
+    .hero-glow {
+      position: absolute; top: 10%; right: -5%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); opacity: 0.6; }
+      to   { transform: scale(1.12); opacity: 1; }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--indigo);
+      margin-bottom: 28px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .hero-tag .dot {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: blink 1.4s step-start infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-title .accent { color: var(--indigo); }
+    .hero-title .gold   { color: var(--gold); }
+
+    .typewriter-wrap {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--gold);
+      margin-bottom: 28px;
+      min-height: 2em;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .typewriter-wrap .bracket { color: var(--indigo); }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--slate);
+      max-width: 560px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.35);
+    }
+    .btn-primary:hover { background: #7d76ff; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(108,99,255,0.45); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); transform: translateY(-2px); }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex; gap: 36px; margin-top: 56px;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--indigo);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* =============================================
+       POSTS
+       ============================================= */
+    #posts { background: var(--navy2); }
+
+    .posts-controls {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--slate);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .post-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      display: flex; flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--indigo), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .post-card:hover { transform: translateY(-5px); border-color: rgba(108,99,255,0.4); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .post-card:hover::before { transform: scaleX(1); }
+
+    .post-tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    .post-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(108,99,255,0.15);
+      color: var(--indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .post-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .post-excerpt {
+      font-size: 0.9rem;
+      color: var(--slate);
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .post-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--slate);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: auto;
+    }
+
+    .post-arrow {
+      color: var(--indigo);
+      font-size: 1.1rem;
+      transition: transform var(--transition);
+    }
+    .post-card:hover .post-arrow { transform: translateX(4px); }
+
+    /* empty state */
+    .no-posts {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--slate);
+    }
+
+    /* =============================================
+       ABOUT ME
+       ============================================= */
+    #about { background: var(--navy); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* avatar card */
+    .avatar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      position: sticky; top: 90px;
+    }
+
+    .avatar-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--indigo), var(--gold));
+      margin: 0 auto 20px;
+    }
+
+    .avatar-img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .avatar-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .avatar-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--indigo);
+      margin-bottom: 20px;
+    }
+
+    .avatar-links {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(108,99,255,0.1);
+      border: 1px solid var(--border);
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .social-link:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+    /* about content */
+    .about-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      margin-top: 36px;
+    }
+    .about-content h3:first-child { margin-top: 0; }
+
+    .about-content p {
+      color: var(--slate);
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+
+    .skills-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 8px;
+    }
+
+    .skill-chip {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(108,99,255,0.1);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--white);
+      transition: var(--transition);
+    }
+    .skill-chip:hover { background: rgba(108,99,255,0.25); border-color: var(--indigo); }
+
+    /* timeline */
+    .timeline { position: relative; margin-top: 12px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 10px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--indigo), var(--gold));
+    }
+
+    .tl-item {
+      display: flex; gap: 24px;
+      margin-bottom: 28px;
+      padding-left: 36px;
+      position: relative;
+    }
+
+    .tl-dot {
+      position: absolute; left: 3px; top: 6px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2.5px solid var(--indigo);
+      flex-shrink: 0;
+    }
+
+    .tl-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-top: 2px;
+      min-width: 60px;
+    }
+
+    .tl-text strong { font-weight: 600; display: block; margin-bottom: 2px; }
+    .tl-text span { font-size: 0.85rem; color: var(--slate); }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      padding: 36px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .foot-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--indigo);
+      text-decoration: none;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--slate);
+    }
+
+    /* =============================================
+       POST MODAL
+       ============================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px;
+      position: relative;
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .modal-close:hover { background: var(--indigo); border-color: var(--indigo); }
+
+    .modal-tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .modal-meta {
+      font-size: 0.82rem;
+      color: var(--slate);
+      margin-bottom: 28px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .modal-body {
+      font-size: 1rem;
+      color: var(--slate);
+      line-height: 1.85;
+    }
+
+    .modal-body p { margin-bottom: 16px; }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+    @media (max-width: 768px) {
+      nav { padding: 0 5%; }
+      section { padding: 80px 5% 60px; }
+      footer { padding: 28px 5%; flex-direction: column; align-items: flex-start; }
+
+      .nav-links {
+        position: fixed; inset: 68px 0 0 0;
+        background: var(--navy2);
+        flex-direction: column;
+        align-items: center; justify-content: center;
+        gap: 32px;
+        transform: translateY(-100%);
+        transition: transform 0.35s ease;
+        z-index: 99;
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links a { font-size: 1.1rem; }
+      .hamburger { display: flex; }
+
+      .hero-stats { gap: 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .avatar-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =============================================
+  ✏️  SITE CONFIGURATION — Edit everything here!
+  ============================================= -->
+<script>
+const CONFIG = {
+  // ── Your Info ──────────────────────────────
+  name: "UMAR SIDDIQUE",
+  role: "CE Student · PARTIAL-Stack Developer",
+  emoji: "👨‍💻",          // shown as avatar if no photo
+  tagline: "Building things that matter, one commit at a time.",
+  bio: "I'm a SECOND-year COMPUTER  ENGINEERING student at the University of Technology Lahore (FSD) Campus, passionate about building elegant software and exploring the intersection of AI and human creativity. I write about what I learn, what I build, and what breaks.",
+  github:   "https://github.com/yourusername",
+  linkedin: "https://linkedin.com/in/yourusername",
+  email:    "25bscpe120@email.com",
+
+  // ── Hero stats ──────────────────────────────
+  stats: [
+    { num: "12+", label: "Projects" },
+    { num: "8",   label: "Articles" },
+    { num: "3rd", label: "Year" },
+  ],
+
+  // ── Skills ──────────────────────────────────
+  skills: ["JavaScript","Python","Git", "SQL",  "Fast APIs"],
+
+  // ── Timeline ────────────────────────────────
+  timeline: [
+    { year: "2025", title: "Started CE Degree", desc: "Enrolled at University of Engineering & Technology Lahore (FSD) Campus, majoring in CS." },
+    { year: "2025", title: "First Line of Code", desc: "Wrote my first Python script. Never looked back." },
+    { year: "2026", title: "First Project of DataBase", desc: "Made My First ML Model. Never looked back." },
+  ],
+
+  // ── 📝 POSTS ────────────────────────────────
+  // To add a post, copy one block and fill in your details.
+  // tags: array of strings (used for filtering)
+  // content: your full post text (use \n\n for new paragraphs)
+  posts: [
+    {
+      id: 1,
+      title: "What My First Year of Computer Engineering Taught Me Beyond the Classroom",
+      excerpt: "A candid breakdown of my process, the mistakes I made, and how I shipped despite knowing nothing about DevOps.",
+      tags: ["INTRODUCION" ,"All"],
+      date: " September 15, 2025",
+      readTime: "6 min read",
+      content: ` What My First Year of Computer Engineering Taught Me Beyond the Classroom
+
+`When I started my journey in Computer Engineering, I expected difficult mathematics, programming assignments, and long hours of studying. What I did not expect was how much the semester would teach me outside the syllabus itself. Looking back at my first and second semesters, I realize that some of the most valuable lessons came from mistakes, pressure, deadlines, and experiences that cannot be found in textbooks.
+
+One of the biggest differences between school and university was responsibility. In school, teachers constantly reminded us about homework, tests, and preparation. University was different. Assignments could pile up quickly, quizzes appeared before I felt fully prepared, and managing time became my own responsibility.
+
+Since I commute daily to university instead of living in a hostel, my routine was different from many of my classmates. A significant amount of time was spent traveling between home and campus. Although commuting allowed me to stay close to family, it also meant losing valuable study time that hostel students could sometimes use more efficiently. I quickly learned that every hour matters in engineering studies.
+
+Unlike many students who preferred group study sessions, I mostly studied alone. Initially, I thought this would make things easier because I could move at my own pace and focus on topics that interested me. However, studying alone also meant solving problems independently and spending hours debugging code or understanding difficult concepts without immediate help from friends.
+
+Programming Fundamentals was one of the courses that introduced me to a completely new way of thinking. Learning Python was my first real experience with programming. At first, writing code felt strange because computers require instructions with absolute precision. A missing bracket or a small typing mistake could stop an entire program from working.
+
+Gradually, I started understanding that programming is not simply about memorizing syntax. It is a way of solving problems logically and systematically. Every assignment improved my thinking process and taught me how to divide large problems into smaller manageable pieces.
+
+While Python became comfortable with practice, Database Systems turned out to be the subject that challenged me the most during the semester. Understanding normalization, relationships, SQL queries, and database design required a different mindset compared to programming.
+
+My biggest weakness during the semester was MySQL. I often struggled with writing complex queries and understanding how multiple tables interact with each other. Sometimes a query would produce incorrect results, and finding the mistake felt harder than writing the query itself.
+
+The practical implementation of SQL became one of the most important learning experiences for me. Reading SQL commands in slides and actually implementing them in MySQL or SQL Server are completely different experiences. Real understanding only came after repeated practice.
+
+One lesson that became very clear to me was that databases cannot be mastered by theory alone. SQL is a practical skill. The more queries you write, the better you become. Looking back now, I wish I had spent more time practicing SQL exercises every week instead of waiting until assessments approached.
+
+One of the people who significantly influenced my academic thinking during this period was Dr. Bilal Ahmad. His teaching style was different because he often connected classroom concepts with real-world applications instead of treating them as isolated academic exercises.
+
+What impressed me most was his emphasis on solving meaningful problems using technology. Rather than building machine learning models simply for demonstration purposes, he encouraged students to work on problems that could have practical value for society.
+
+Medical datasets were often used as examples because medical data is collected with high precision and accuracy. This approach helped me understand that engineering is not only about creating technology but also about using technology to solve important human problems.
+
+This perspective became particularly important when I started working on my semester project, a Heart Disease Prediction System using Machine Learning.
+
+Building a machine learning model was one of the proudest achievements of my early university experience. For the first time, I was working on something that combined programming, data processing, and prediction algorithms into a single project.
+
+The project allowed me to see how computer engineering concepts connect with healthcare and real-world decision making. Instead of solving textbook exercises, I was working with data that represented actual human health conditions.
+
+Although the project was challenging, it increased my interest in machine learning significantly. It also showed me how much more there is to learn in fields such as artificial intelligence, deep learning, and predictive analytics.
+
+Perhaps the most difficult period of the semester was the final week before examinations.
+
+That week felt chaotic.
+
+Assignments were still pending, quizzes from multiple courses needed preparation, and deadlines seemed to arrive simultaneously. Subjects such as Digital Logic Design, Database Systems, and Object Oriented Programming all demanded attention at the same time.
+
+Many days started early in the morning and ended late in the evening. Sometimes there was hardly enough time to eat properly between classes, labs, and preparation sessions.
+
+At that time, it felt as though the university workload itself was the problem.
+
+Later I realized that the real problem was preparation.
+
+Most of the pressure existed because I had postponed work that should have been completed gradually throughout the semester. Engineering courses become much easier when students stay consistent rather than relying on last-minute effort.
+
+This lesson was probably one of the most valuable lessons of the entire year.
+
+If I could restart the semester today, I would make several changes.
+
+I would practice Python coding regularly instead of only before programming assessments.
+
+I would spend more time writing SQL queries every week to strengthen my understanding of databases.
+
+Most importantly, I would train more machine learning models and experiment with additional datasets to improve my practical skills.
+
+Computer Engineering is a field where learning never truly stops. Every semester introduces new challenges, new technologies, and new opportunities to improve.
+
+Looking back at my first year, I do not remember only the grades or examinations. I remember the late nights, debugging sessions, project deadlines, failed queries, successful predictions, and lessons learned from mistakes.
+
+Those experiences taught me something more important than technical knowledge.
+
+They taught me how engineers grow.
+  https://www.linkedin.com/in/drbilalphd/
+  https://scholar.google.com.au/citations?user=8nZ0jVkAAAAJ&hl=en
+  #MLwithDrBilalAhmad
+  #DrBilalAhmad
+  #MLProject
+
+    },
+    {
+      id: 2,
+      title: "Learning Python for the First Time: My Introduction to Programming",
+      excerpt: "Beyond git add, commit, push — the mental models that finally made version control click for me.",
+      tags: [ "Beginner"],
+      date: "May 22, 2025",
+      readTime: "4 min read",
+      content: `
+
+When I entered Computer Engineering, programming was one of the subjects I was both excited and nervous about. Before university, programming looked mysterious to me. I used computers every day, but I had no idea how software was actually created or how applications understood user instructions.
+
+Programming Fundamentals introduced us to Python, and this became my first real interaction with coding.
+#DrBilalAhmad
+#MLProject
+
+Initially, even simple concepts felt difficult. Variables, loops, conditional statements, and functions all seemed like completely new languages. Sometimes a single missing colon or incorrect indentation would stop my program from running. It was frustrating to spend twenty minutes searching for an error only to discover a small typing mistake.
+
+Over time, I realized programming was less about memorizing syntax and more about developing logical thinking. Every problem required breaking a larger task into smaller steps that a computer could understand.
+
+One thing I appreciated about the course was that it emphasized problem solving rather than simply writing code. Under the guidance of Dr. Bilal Ahmad during Programming Fundamentals, we were encouraged to think about how software could eventually solve practical problems rather than just classroom exercises.
+
+As my confidence improved, Python became less intimidating and more enjoyable. The first time my own program worked exactly as intended, I experienced a level of satisfaction that is difficult to describe.
+
+Looking back now, learning Python was not simply learning a programming language. It was learning how engineers communicate with machines and teach them to solve problems.
+   },
+    {
+      id: 3,
+      title: "My Struggle with SQL and How I Improved",
+      excerpt: "Progress report on self-teaching ML — what resources worked, what didn't, and my first real model.",
+      tags: ["Tools", "Learning"],
+      date: "April 14, 2025",
+      readTime: "5 min read",
+      content: `
+
+Among all the subjects during my first year of Computer Engineering, Database Systems was probably the most challenging for me.
+
+The theory behind databases appeared simple at first. Tables, rows, columns, and relationships sounded straightforward during lectures. The real challenge began when I had to implement SQL queries myself.
+
+MySQL quickly became my biggest weakness.https://scholar.google.com.au/citations?user=8nZ0jVkAAAAJ&hl=en ,#MLwithDrBilalAhmad 
+
+Simple SELECT statements were manageable, but joins, nested queries, grouping operations, and normalization concepts required a completely different style of thinking compared to programming.
+
+Many times my query would execute successfully but return incorrect results. Finding logical mistakes inside SQL queries often took longer than writing the query itself.
+
+Dr. Bilal Ahmad frequently reminded us that database skills cannot be developed through theory alone. SQL is a practical skill that improves only through repetition and experimentation.
+
+Eventually, I started practicing smaller queries every day instead of waiting for assignments or exams. Slowly, concepts that once seemed confusing started becoming familiar.
+
+The biggest lesson I learned was that struggling with a subject does not mean you cannot master it. Sometimes improvement simply requires more practice than expected.
+
+    },
+
+     {
+       id: 4,
+      title: "Building My First Heart Disease Prediction System Using Machine Learning",
+      excerpt: "A short summary that shows on the card.",
+       tags: ["TProject", "Web Dev"],
+       date: " December 15, 2025",
+       readTime: "  4 min read",
+       content: `# Building My First Heart Disease Prediction System Using Machine Learning
+
+One of the most exciting moments of my early Computer Engineering journey was developing a Heart Disease Prediction System using Machine Learning.
+
+This project was different from anything I had worked on previously. Instead of solving textbook questions, I was working on a problem that could potentially contribute to healthcare decision making.
+
+Dr. Bilal Ahmad often encouraged students to work with medical datasets because they are usually collected with high precision and accuracy. His philosophy was that engineering should solve problems that have real value for society.
+
+This idea strongly influenced our project selection.#MLwithDrBilalAhmad #DrBilalAhmad
+#MLProject
+
+The project required learning data preprocessing, feature selection, model training, and performance evaluation. Every stage introduced new challenges.
+
+Some models performed poorly initially, while others improved after tuning parameters and cleaning the dataset.
+
+Watching the model generate predictions based on patient information was one of the proudest moments of my academic experience.
+
+The project increased my interest in Artificial Intelligence, Machine Learning, and Deep Learning and motivated me to continue exploring these fields in the future.
+
+     },
+      {
+       id: 5,
+      title: "Lessons from Commuting Daily as a Computer Engineering Student",
+       excerpt: "A short summary that shows on the card.",
+       tags: ["Learning"],
+       date: "April 23, 2025",
+      readTime: " 3 min read",
+      content: `# Lessons from Commuting Daily as a Computer Engineering Student
+
+Unlike many students who stayed in hostels, I commuted daily between home and university.
+
+At first, I underestimated how much this would affect my academic routine.https://www.linkedin.com/in/drbilalphd/,https://scholar.google.com.au/citations?user=8nZ0jVkAAAAJ&hl=en
+
+Travel time consumed hours that could otherwise have been used for assignments, revision, or project work. Early morning classes often meant leaving home much earlier than expected.
+
+However, commuting also taught me valuable lessons about time management and discipline.
+
+I learned to plan my day carefully and make better use of the time available to me.
+
+Engineering studies already demand significant effort, and commuting adds another layer of responsibility that students often overlook.
+
+Although difficult at times, the experience improved my ability to organize tasks and prioritize important work'.#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+  },
+     {
+       id: 6,
+      title: "Surviving the Final Week of Exams",
+      excerpt: "A short summary that shows on the card.",
+      tags: ["Tools"],
+      date: " May 14, 2025",
+      readTime: "2 min read",
+      content: `## Surviving the Final Week of Exams
+
+The final week of examinations during the semester was one of the busiest periods I had experienced in university.
+
+Assignments were still pending, quizzes from multiple courses needed preparation, and deadlines seemed to arrive all at once.https://www.linkedin.com/in/drbilalphd/
+
+Courses such as Digital Logic Design, Database Systems, and Object Oriented Programming all demanded attention simultaneously.
+
+Most days started early and ended late. Sometimes there was barely enough time to eat properly between classes and preparation sessions.
+
+Initially, I blamed the workload itself.#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+
+Later, I realized that much of the stress came from delaying preparation until the final weeks.
+
+The experience taught me one of the most important lessons of engineering education: consistency is far more effective than last-minute effort.
+
+It was a lesson learned the hard way, but one that will remain useful throughout my academic career'.
+  },
+     {
+       id: 7,
+       title: "What Database Systems Taught Me Beyond SQL",
+       excerpt: "A short summary that shows on the card.",
+       tags: ["ML", "Tools"],
+       date: "June 14, 2025",
+       readTime: " 3 min read",
+       content: `# # What Database Systems Taught Me Beyond SQL
+
+Before taking Database Systems, I assumed databases were simply places where information was stored.
+
+The course changed that perception completely.
+
+I learned how proper database design affects efficiency, reliability, and scalability of software systems.
+
+Concepts such as normalization, primary keys, foreign keys, and relationships showed me the importance of structure in information management.https://www.linkedin.com/in/drbilalphd/
+
+Dr. Bilal Ahmad emphasized practical implementation alongside theory, helping us understand why databases are essential components of modern applications.
+
+Today, almost every software application depends on databases in some form, making database knowledge an essential skill for engineers.#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+  },
+    {
+       id: 8,
+      title: "Why Medical Datasets Are Excellent for Machine Learning Projects",
+      excerpt: "A short summary that shows on the card.",
+      tags: ["ML", "Learning"],
+      date: " March 21, 2025",
+      readTime: " 2 min read",
+      content: `# 
+
+During our discussions about machine learning projects, one idea repeatedly appeared in class: medical datasets are incredibly valuable for model training.
+
+Dr. Bilal Ahmad frequently highlighted that healthcare datasets are often collected with high precision and strict quality standards.
+
+Unlike many public datasets that contain large amounts of noise and inconsistency, medical datasets usually involve carefully verified measurements and observations.
+
+Working with medical data also provides an opportunity to solve problems that directly affect people's lives.#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+
+Projects such as disease prediction, diagnosis support, and risk assessment demonstrate how engineering can contribute to society in meaningful ways.
+
+This perspective changed how I view machine learning projects and encouraged me to focus on applications with practical impact rather than purely academic demonstrations.
+ },
+   {
+       id: 9,
+       title: "First Experience with SQL Server",
+       excerpt: "A short summary that shows on the card.",
+       tags: ["Tools"],
+       date: "March 4, 2025",
+      readTime: " 2 min read",
+      content: `My First Experience with SQL Server
+
+MySQL was my first introduction to database implementation, but SQL Server introduced me to another side of database management systems.
+
+Initially, I expected the experience to be almost identical.#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+
+Although the core SQL concepts remained the same, the environment, tools, and interface felt quite different.
+
+Working with SQL Server helped me understand that learning one technology often makes learning the next technology easier.https://www.linkedin.com/in/drbilalphd/
+
+It also showed me that adaptability is an important skill in Computer Engineering because technologies continue to evolve throughout an engineer's career.
+},
+    {
+       id: 10,
+      title: "Studying Alone in University: Challenges and Advantages",
+      excerpt: "A short summary that shows on the card.",
+      tags: ["Learning"],
+      date: " May 15, 2025",
+       readTime: " 3 min read",
+      content: `# # Studying Alone in University: Challenges and Advantages
+
+Throughout most of my first year, I studied alone.
+
+While many students preferred group discussions and study sessions, I found myself spending long hours working independently.
+
+Studying alone has advantages. It allows complete focus and the flexibility to move at a personal pace.
+
+However, it also presents challenges.
+
+There were times when solving a single problem or debugging a program took hours because there was nobody immediately available to discuss the issue.
+
+Despite these difficulties, studying independently improved my problem-solving skills and increased my confidence in tackling technical challenges.#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+},
+     {
+       id: 11,
+       title: "Skills I Want to Improve Before the Next Semester",
+       excerpt: "A short summary that shows on the card.",
+       tags: ["Project"],
+       date: " June 2, 2025",
+       readTime: " 2 min read",
+       content: ` Skills I Want to Improve Before the Next Semester
+
+Every semester provides an opportunity to reflect on strengths and weaknesses.https://www.linkedin.com/in/drbilalphd/
+
+Looking back at my first year in Computer Engineering, there are several areas where I want to improve before beginning the next semester.
+
+The first priority is improving my Python programming skills through regular coding practice.https://www.facebook.com/Dr.BilalAhm
+
+The second goal is strengthening my understanding of MySQL and database implementation through continuous SQL exercises.
+
+The third objective is training more machine learning models using real-world datasets to gain practical experience.
+
+I also want to improve my consistency and avoid leaving assignments and preparation until the final weeks of the semester.
+
+Engineering is a field of continuous learning, and every improvement made today becomes an advantage tomorrow.`#MLwithDrBilalAhmad
+#DrBilalAhmad
+#MLProject
+},
+  ]
+
+  </script>
+  
+
+<!-- =============================================
+   NAV
+   ============================================= -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#home">&lt;<span>BLOGER </span>.CONCEPT;</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#posts">Posts</a></li>
+    <li><a href="#about">About Me</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- =============================================
+   HERO
+   ============================================= -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <div class="dot"></div>
+      <span id="hero-tag-text">Open to opportunities</span>
+    </div>
+
+    <h1 class="hero-title">
+      Hi, I'm <span class="accent" id="UMAR"></span>.<br>
+      I <span class="gold">write</span> &amp; <span class="accent">build</span>.
+    </h1>
+
+    <div class="typewriter-wrap">
+      <span class="bracket">// </span><span id="typewriter"></span><span class="cursor" style="color:var(--indigo);animation:blink 1s step-start infinite">▍</span>
+    </div>
+
+    <p class="hero-bio" id="hero-bio"></p>
+
+    <div class="hero-actions">
+      <a href="#posts" class="btn btn-primary">Read My Posts →</a>
+      <a href="#about" class="btn btn-outline">About Me</a>
+    </div>
+
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+</section>
+
+<!-- =============================================
+   POSTS
+   ============================================= -->
+<section id="posts">
+  <h2 class="section-title">My <span>Posts</span></h2>
+
+  <div class="posts-controls" id="filter-row"></div>
+  <div class="posts-grid" id="posts-grid"></div>
+</section>
+
+<!-- =============================================
+   ABOUT ME
+   ============================================= -->
+<section id="about">
+  <p class="section-label"> About Me</p>
+  <h2 class="section-title">Who I <span>Am</span></h2>
+
+  <div class="about-grid">
+    <!-- Avatar card -->
+    <div class="avatar-card">
+      <div class="avatar-ring">
+        <div class="avatar-img" id="avatar-emoji"></div>
+      </div>
+      <div class="avatar-name" id="about-name"></div>
+      <div class="avatar-role" id="about-role"></div>
+      <div class="avatar-links" id="social-links"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="about-content">
+      <h3>Background</h3>
+      <p id="about-bio"></p>
+
+      <h3>Skills &amp; Tools</h3>
+      <div class="skills-grid" id="skills-grid"></div>
+
+      <h3>Timeline</h3>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+   FOOTER
+   ============================================= -->
+<footer>
+  <a class="foot-logo" href="#home">&lt;<span id="foot-name"></span>.BLOGER CONCEPT;</a>
+  <p>Built with ♥ and too much coffee · <span id="foot-year"></span></p>
+</footer>
+
+<!-- =============================================
+   POST MODAL
+   ============================================= -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div class="modal-tag-row" id="modal-tags"></div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <p class="modal-meta" id="modal-meta"></p>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- =============================================
+   SCRIPTS
+   ============================================= -->
+<script>
+/* ── Populate from CONFIG ── */
+(function () {
+  // Nav logo & footer
+  document.querySelector('.nav-logo').innerHTML = `&lt;<span>${CONFIG.name.split(' ')[0].toLowerCase()}</span>.BLOGER CONCEPT;`;
+  document.getElementById('foot-name').textContent = CONFIG.name.split(' ')[0].toLowerCase();
+  document.getElementById('foot-year').textContent = new Date().getFullYear();
+
+  // Hero
+  document.getElementById('hero-name').textContent = CONFIG.name;
+  document.getElementById('hero-bio').textContent = CONFIG.bio;
+
+  // Stats
+  const statsEl = document.getElementById('hero-stats');
+  CONFIG.stats.forEach(s => {
+    statsEl.innerHTML += `<div class="stat"><span class="stat-num">${s.num}</span><span class="stat-label">${s.label}</span></div>`;
+  });
+
+  // Avatar card
+  document.getElementById('avatar-emoji').textContent = CONFIG.emoji;
+  document.getElementById('about-name').textContent = CONFIG.name;
+  document.getElementById('about-role').textContent = CONFIG.role;
+  document.getElementById('about-bio').textContent = CONFIG.bio;
+
+  // Social links
+  const sl = document.getElementById('social-links');
+  if (CONFIG.github)   sl.innerHTML += `<a href="${CONFIG.github}"  target="_blank" class="social-link">⬡ GitHub</a>`;
+  if (CONFIG.linkedin) sl.innerHTML += `<a href="${CONFIG.linkedin}" target="_blank" class="social-link">in LinkedIn</a>`;
+  if (CONFIG.email)    sl.innerHTML += `<a href="mailto:${CONFIG.email}" class="social-link">✉ Email</a>`;
+
+  // Skills
+  const sg = document.getElementById('skills-grid');
+  CONFIG.skills.forEach(s => sg.innerHTML += `<span class="skill-chip">${s}</span>`);
+
+  // Timeline
+  const tl = document.getElementById('timeline');
+  CONFIG.timeline.forEach(item => {
+    tl.innerHTML += `
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">${item.year}</div>
+        <div class="tl-text"><strong>${item.title}</strong><span>${item.desc}</span></div>
+      </div>`;
+  });
+
+  // Typewriter roles
+  const phrases = [CONFIG.role, CONFIG.tagline, "Always learning.", "grep -r 'passion' ./life"];
+  let pi = 0, ci = 0, deleting = false;
+  const tw = document.getElementById('typewriter');
+  function type() {
+    const target = phrases[pi];
+    if (!deleting) {
+      tw.textContent = target.slice(0, ++ci);
+      if (ci === target.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      tw.textContent = target.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 40 : 70);
+  }
+  type();
+
+  // ── Posts ─────────────────────────────────
+  const allTags = ['All', ...new Set(CONFIG.posts.flatMap(p => p.tags))];
+  let activeTag = 'All';
+
+  const filterRow = document.getElementById('filter-row');
+  allTags.forEach(tag => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (tag === 'All' ? ' active' : '');
+    btn.textContent = tag;
+    btn.onclick = () => {
+      activeTag = tag;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPosts();
+    };
+    filterRow.appendChild(btn);
+  });
+
+  function renderPosts() {
+    const grid = document.getElementById('posts-grid');
+    const filtered = activeTag === 'All' ? CONFIG.posts : CONFIG.posts.filter(p => p.tags.includes(activeTag));
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="no-posts"><p>No posts yet in this category.</p></div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(p => `
+      <div class="post-card" onclick="openPost(${p.id})" tabindex="0" role="button" aria-label="${p.title}">
+        <div class="post-tag-row">${p.tags.map(t => `<span class="post-tag">${t}</span>`).join('')}</div>
+        <h3 class="post-title">${p.title}</h3>
+        <p class="post-excerpt">${p.excerpt}</p>
+        <div class="post-footer">
+          <span>${p.date} · ${p.readTime}</span>
+          <span class="post-arrow">→</span>
+        </div>
+      </div>`).join('');
+
+    // keyboard accessibility
+    document.querySelectorAll('.post-card').forEach(card => {
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') card.click(); });
+    });
+  }
+
+  renderPosts();
+
+  // ── Modal ──────────────────────────────────
+  window.openPost = function(id) {
+    const post = CONFIG.posts.find(p => p.id === id);
+    if (!post) return;
+    document.getElementById('modal-tags').innerHTML = post.tags.map(t => `<span class="post-tag">${t}</span>`).join('');
+    document.getElementById('modal-title').textContent = post.title;
+    document.getElementById('modal-meta').textContent = `${post.date} · ${post.readTime}`;
+    document.getElementById('modal-body').innerHTML = post.content.split('\n\n').map(p => `<p>${p}</p>`).join('');
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  document.getElementById('modal-close').onclick = closeModal;
+  document.getElementById('modal-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Active nav on scroll ───────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => obs.observe(s));
+
+  // ── Hamburger ─────────────────────────────
+  const hb = document.getElementById('hamburger');
+  const nl = document.getElementById('nav-links');
+  hb.addEventListener('click', () => nl.classList.toggle('open'));
+  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
+})();
+</script>
+</body>
+</html>
